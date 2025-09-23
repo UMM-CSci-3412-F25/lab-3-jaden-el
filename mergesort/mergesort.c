@@ -14,7 +14,7 @@ int* merge(int size, int mid, int array1[], int array2[]){\
     int index2 = 0;
     int outputIndex = 0;
 
-    while (index1 < mid && index2 < (mid+1)) {
+    while (index1 < mid && index2 < (size-mid)) {
         if(array1[index1] < array2[index2]){
             output[outputIndex] = array1[index1];
             index1++;
@@ -29,7 +29,7 @@ int* merge(int size, int mid, int array1[], int array2[]){\
         outputIndex++;
         index1++;
     }
-    while (index2 < (mid + 1)) {
+    while (index2 < (size-mid)) {
         output[outputIndex] = array2[index2];
         outputIndex++;
         index2++;
@@ -65,10 +65,10 @@ void mergesort(int size, int values[]) {
         mergesort((size-mid), secondArray);  // run on second half of array
 
         int* product = merge(size, mid, firstArray, secondArray); // merge
-        // printf("Product of Merge: ");
+        printf("Product of Merge: ");
         for(int j = 0; j < size; j++){
             values[j] = product[j];
-            // printf("%d ", product[j]);
+            printf("%d ", product[j]);
         }
         free(product);
 
