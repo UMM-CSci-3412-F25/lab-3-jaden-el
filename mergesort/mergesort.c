@@ -7,7 +7,7 @@
     takes two arrays and combines them in order of least to greatest
     returns a pointer to an output/merged array
 */
-int* merge(int size, int mid, int array1[], int array2[]){\
+int* merge(int size, int mid, int* array1, int* array2){\
     int* output = (int*) calloc(size, sizeof(int));
 
     int index1 = 0;
@@ -49,8 +49,8 @@ void mergesort(int size, int values[]) {
 
     if(size >= 2){ // only run if necessary
         int mid = floor(size/2); // find break point
-        int firstArray[mid]; //= calloc(mid, sizeof(int)); // allocate some memory
-        int secondArray[mid + 1]; //= calloc(mid + 1, sizeof(int)); // allocate some more memory
+        int* firstArray = (int*) calloc(mid, sizeof(int)); //[mid]; // allocate some memory
+        int* secondArray = (int*) calloc((size-mid), sizeof(int)); // [mid + 1]; // allocate some more memory
         // int product;
 
         for(int i = 0; i < size; i++){
@@ -65,16 +65,14 @@ void mergesort(int size, int values[]) {
         mergesort((size-mid), secondArray);  // run on second half of array
 
         int* product = merge(size, mid, firstArray, secondArray); // merge
-        printf("Product of Merge: ");
+        // printf("Product of Merge: ");
         for(int j = 0; j < size; j++){
             values[j] = product[j];
-            printf("%d ", product[j]);
+            // printf("%d ", product[j]);
         }
         free(product);
-
-        // Housekeeping
-        //free(firstArray);
-        //free(secondArray);
+        free(firstArray);
+        free(secondArray);
     }
 
   return;
